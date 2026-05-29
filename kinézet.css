@@ -1,0 +1,142 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: #f2f2f2;
+    color: #111;
+}
+
+header {
+    margin-bottom: 16px;
+}
+
+h1 {
+    text-align: center;
+    margin: 0;
+}
+
+.gallery {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(5, minmax(140px, 1fr));
+}
+
+.tile {
+    margin: 0;
+    position: relative;
+    border-radius: 16px;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+    background-color: aqua;
+}
+
+
+@keyframes myAnimation {
+    0% {
+        background-color: red;
+    }
+
+    25% {
+        background-color: yellow;
+    }
+
+    50% {
+        background-color: blue;
+    }
+
+    100% {
+        background-color: green;
+    }
+}
+
+@keyframes jelly {
+    0% {
+        transform: scale(1, 1);
+    }
+
+    25% {
+        transform: scale(1.2, 0.8);
+    }
+
+    50% {
+        transform: scale(0.8, 1.2);
+    }
+
+    75% {
+        transform: scale(1.1, 0.9);
+    }
+
+    100% {
+        transform: scale(1, 1);
+    }
+}
+
+@keyframes spinCat {
+    from {
+        transform: rotate(0deg) scale(1, 1);
+    }
+
+    to {
+        transform: rotate(360deg) scale(0.5, 0.5);
+    }
+}
+
+.tile:hover {
+    transform: scale(1.02);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
+    animation-name: myAnimation;
+    animation-duration: 4s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+
+}
+
+
+
+
+.tile img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+@media (max-width: 900px) {
+    .gallery {
+        grid-template-columns: repeat(2, minmax(160px, 1fr));
+    }
+
+    .tile:hover {
+        transform: scale(1.02);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
+        background-color: purple;
+        animation-name: jelly;
+        animation-duration: 10s;
+
+    }
+}
+
+@media (max-width: 700px) {
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .tile:hover {
+        transform: scale(1.02);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
+        background-color: purple;
+        animation-name: spinCat;
+
+        animation-duration: 4s;
+        animation-iteration-count: infinite;
+        animation-direction: alternate;
+
+    }
+}
+
+.tile {
+    aspect-ratio: 4 / 3;
+}
